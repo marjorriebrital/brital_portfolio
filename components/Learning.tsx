@@ -1,6 +1,7 @@
 'use client';
 
 import { useTheme } from './ThemeProvider';
+import ScrollReveal, { StaggerContainer, StaggerItem } from './ScrollReveal';
 
 const learningItems = [
   {
@@ -71,46 +72,49 @@ export default function Learning() {
       <div className={`absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent ${theme === 'dark' ? 'via-[#D4AF37]/30' : 'via-[#B8860B]/30'} to-transparent`}></div>
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-20">
-          <p className={`uppercase tracking-[0.3em] text-sm mb-4 ${theme === 'dark' ? 'text-[#D4AF37]' : 'text-[#B8860B]'}`}>Growth</p>
-          <h2 className={`text-4xl md:text-5xl font-bold mb-6 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-            LEARNING
-          </h2>
-          <div className={`w-20 h-0.5 mx-auto mb-6 ${theme === 'dark' ? 'bg-[#D4AF37]' : 'bg-[#B8860B]'}`}></div>
-          <p className={`text-lg max-w-2xl mx-auto ${theme === 'dark' ? 'text-white/60' : 'text-gray-600'}`}>
-            Continuously developing expertise in advanced data science methodologies
-          </p>
-        </div>
+        <ScrollReveal>
+          <div className="text-center mb-20">
+            <p className={`uppercase tracking-[0.3em] text-sm mb-4 ${theme === 'dark' ? 'text-[#D4AF37]' : 'text-[#B8860B]'}`}>Growth</p>
+            <h2 className={`text-4xl md:text-5xl font-bold mb-6 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
+              LEARNING
+            </h2>
+            <div className={`w-20 h-0.5 mx-auto mb-6 ${theme === 'dark' ? 'bg-[#D4AF37]' : 'bg-[#B8860B]'}`}></div>
+            <p className={`text-lg max-w-2xl mx-auto ${theme === 'dark' ? 'text-white/60' : 'text-gray-600'}`}>
+              Continuously developing expertise in advanced data science methodologies
+            </p>
+          </div>
+        </ScrollReveal>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <StaggerContainer className="grid md:grid-cols-2 lg:grid-cols-4 gap-6" staggerDelay={0.1}>
           {learningItems.map((item, index) => {
             const IconComponent = icons[index];
             return (
-              <div
-                key={index}
-                className={`group p-8 text-center transition-all duration-300 hover:-translate-y-2 ${
-                  theme === 'dark' 
-                    ? 'bg-white/5 border border-white/10 hover:border-[#D4AF37]/50' 
-                    : 'bg-white border border-gray-200 hover:border-[#B8860B]/50 shadow-sm hover:shadow-lg'
-                }`}
-              >
-                <div className={`flex justify-center mb-6 group-hover:scale-110 transition-transform duration-300 ${
-                  theme === 'dark' 
-                    ? 'text-[#D4AF37]' 
-                    : 'text-[#B8860B]'
-                }`}>
-                  <IconComponent />
+              <StaggerItem key={index}>
+                <div
+                  className={`group p-8 text-center h-full transition-all duration-300 hover:-translate-y-2 ${
+                    theme === 'dark' 
+                      ? 'bg-white/5 border border-white/10 hover:border-[#D4AF37]/50' 
+                      : 'bg-white border border-gray-200 hover:border-[#B8860B]/50 shadow-sm hover:shadow-lg'
+                  }`}
+                >
+                  <div className={`flex justify-center mb-6 group-hover:scale-110 transition-transform duration-300 ${
+                    theme === 'dark' 
+                      ? 'text-[#D4AF37]' 
+                      : 'text-[#B8860B]'
+                  }`}>
+                    <IconComponent />
+                  </div>
+                  <h3 className={`text-xl font-semibold mb-3 uppercase tracking-wider transition-colors ${
+                    theme === 'dark' 
+                      ? 'text-white group-hover:text-[#D4AF37]' 
+                      : 'text-gray-900 group-hover:text-[#B8860B]'
+                  }`}>{item.title}</h3>
+                  <p className={`text-sm leading-relaxed ${theme === 'dark' ? 'text-white/50' : 'text-gray-600'}`}>{item.description}</p>
                 </div>
-                <h3 className={`text-xl font-semibold mb-3 uppercase tracking-wider transition-colors ${
-                  theme === 'dark' 
-                    ? 'text-white group-hover:text-[#D4AF37]' 
-                    : 'text-gray-900 group-hover:text-[#B8860B]'
-                }`}>{item.title}</h3>
-                <p className={`text-sm leading-relaxed ${theme === 'dark' ? 'text-white/50' : 'text-gray-600'}`}>{item.description}</p>
-              </div>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerContainer>
       </div>
     </section>
   );

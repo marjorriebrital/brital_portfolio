@@ -3,6 +3,10 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useTheme } from './ThemeProvider';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useEffect } from 'react';
+
+const roles = ['Data Scientist', 'Data Analyst', 'Business Intelligence Specialist', 'Machine Learning Enthusiast'];
 
 const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
   e.preventDefault();
@@ -100,9 +104,17 @@ const BrainIcon = ({ className, delay = '0s' }: { className: string; delay?: str
 export default function Hero() {
   const { theme } = useTheme();
   const accentColor = theme === 'dark' ? 'text-[#D4AF37]' : 'text-[#B8860B]';
+  const [roleIndex, setRoleIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setRoleIndex((prev) => (prev + 1) % roles.length);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
-    <section id="home" className={`min-h-screen flex items-center justify-center relative overflow-hidden pt-16 ${theme === 'dark' ? 'bg-black' : 'bg-gray-50'}`}>
+    <section id="home" className={`min-h-screen flex items-center justify-center relative overflow-hidden pt-16 ${theme === 'dark' ? 'bg-gradient-to-b from-[#0a0a0a] via-black to-black' : 'bg-gradient-to-b from-gray-100 via-gray-50 to-gray-50'}`}>
       {/* Animated background gradient blobs */}
       <div className="absolute inset-0 overflow-hidden">
         <div className={`absolute top-20 left-10 w-72 h-72 ${theme === 'dark' ? 'bg-[#D4AF37]/10' : 'bg-[#B8860B]/10'} rounded-full blur-3xl animate-float`}></div>
@@ -142,9 +154,14 @@ export default function Hero() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-        <div className="animate-fade-in-up flex flex-col items-center">
+        <div className="flex flex-col items-center">
           {/* Profile Picture */}
-          <div className="mb-8">
+          <motion.div 
+            className="mb-8"
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
+          >
             <div className={`profile-image relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 ${theme === 'dark' ? 'border-[#D4AF37]/50' : 'border-[#B8860B]/50'} shadow-2xl glow`}>
               <Image
                 src="/profile.jpg"
@@ -154,31 +171,74 @@ export default function Hero() {
                 priority
               />
             </div>
-          </div>
+          </motion.div>
 
           {/* Text Content */}
-          <h1 className={`text-5xl md:text-7xl font-bold mb-6 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
+          <motion.h1 
+            className={`text-5xl md:text-7xl font-bold mb-6 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+          >
             Hello, I&apos;m <span className="gradient-text">Marj</span>
-          </h1>
-          <p className={`text-xl md:text-2xl mb-8 max-w-3xl mx-auto ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>
-            I am a Data Scientist who analyzes data to deliver meaningful insights.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          </motion.h1>
+          
+          {/* Role with Fade Animation */}
+          <motion.div 
+            className="mb-6 h-12 flex items-center justify-center overflow-hidden"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+          >
+            <span className={`text-xl md:text-2xl tracking-wider ${theme === 'dark' ? 'text-white/40' : 'text-gray-400'}`}>
+              —
+            </span>
+            <AnimatePresence mode="wait">
+              <motion.span
+                key={roleIndex}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.5, ease: 'easeInOut' }}
+                className={`text-xl md:text-2xl font-light tracking-widest uppercase mx-4 ${theme === 'dark' ? 'text-[#D4AF37]' : 'text-[#B8860B]'}`}
+              >
+                {roles[roleIndex]}
+              </motion.span>
+            </AnimatePresence>
+            <span className={`text-xl md:text-2xl tracking-wider ${theme === 'dark' ? 'text-white/40' : 'text-gray-400'}`}>
+              —
+            </span>
+          </motion.div>
+
+          <motion.p 
+            className={`text-lg md:text-xl mb-8 max-w-3xl mx-auto ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+          >
+            Turning raw data into actionable insights that drive business decisions.
+          </motion.p>
+          <motion.div 
+            className="flex flex-col sm:flex-row gap-4 justify-center"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.6 }}
+          >
             <Link
               href="#projects"
               onClick={(e) => scrollToSection(e, '#projects')}
-              className={`px-8 py-4 glass-card font-semibold rounded-xl hover:-translate-y-1 transition-all ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}
+              className="btn-primary"
             >
               View Projects
             </Link>
             <Link
               href="#contact"
               onClick={(e) => scrollToSection(e, '#contact')}
-              className={`px-8 py-4 glass-card font-semibold rounded-xl hover:-translate-y-1 transition-all ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}
+              className="btn-primary"
             >
               Contact Me
             </Link>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

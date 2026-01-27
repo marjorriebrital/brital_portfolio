@@ -1,6 +1,7 @@
 'use client';
 
 import { useTheme } from './ThemeProvider';
+import ScrollReveal, { StaggerContainer, StaggerItem } from './ScrollReveal';
 
 const projects = [
   {
@@ -31,29 +32,31 @@ export default function Projects() {
   const { theme } = useTheme();
   
   return (
-    <section id="projects" className="py-32 relative">
+    <section id="projects" className={`py-32 relative ${theme === 'dark' ? 'bg-gradient-to-b from-black via-black to-[#0a0a0a]' : 'bg-gradient-to-b from-gray-50 via-white to-gray-100'}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-20">
-          <p className={`uppercase tracking-[0.3em] text-sm mb-4 ${theme === 'dark' ? 'text-[#D4AF37]' : 'text-[#B8860B]'}`}>Portfolio</p>
-          <h2 className={`section-title mb-6 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-            FEATURED
-          </h2>
-          <div className="divider mx-auto mb-6"></div>
-          <p className={`text-lg max-w-2xl mx-auto ${theme === 'dark' ? 'text-white/60' : 'text-gray-600'}`}>
-            Key projects demonstrating expertise in data analysis and business insights
-          </p>
-        </div>
+        <ScrollReveal>
+          <div className="text-center mb-20">
+            <p className={`uppercase tracking-[0.3em] text-sm mb-4 ${theme === 'dark' ? 'text-[#D4AF37]' : 'text-[#B8860B]'}`}>Portfolio</p>
+            <h2 className={`section-title mb-6 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
+              FEATURED
+            </h2>
+            <div className="divider mx-auto mb-6"></div>
+            <p className={`text-lg max-w-2xl mx-auto ${theme === 'dark' ? 'text-white/60' : 'text-gray-600'}`}>
+              Key projects demonstrating expertise in data analysis and business insights
+            </p>
+          </div>
+        </ScrollReveal>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <StaggerContainer className="grid md:grid-cols-2 lg:grid-cols-3 gap-8" staggerDelay={0.15}>
           {projects.map((project, index) => (
-            <div
-              key={index}
-              className={`group p-8 card-hover ${
-                theme === 'dark' 
-                  ? 'bg-white/[0.02] border border-white/10 hover:border-[#D4AF37]/50 hover:bg-white/[0.04]' 
-                  : 'bg-white/80 border border-black/10 hover:border-[#B8860B]/50 hover:bg-white shadow-lg'
-              }`}
-            >
+            <StaggerItem key={index}>
+              <div
+                className={`group p-8 h-full card-hover ${
+                  theme === 'dark' 
+                    ? 'bg-white/[0.02] border border-white/10 hover:border-[#D4AF37]/50 hover:bg-white/[0.04]' 
+                    : 'bg-white/80 border border-black/10 hover:border-[#B8860B]/50 hover:bg-white shadow-lg'
+                }`}
+              >
               <span className={`inline-block px-4 py-2 border text-xs font-semibold uppercase tracking-wider mb-6 ${
                 theme === 'dark' 
                   ? 'border-[#D4AF37] text-[#D4AF37]' 
@@ -91,9 +94,10 @@ export default function Projects() {
                 {project.isUpcoming ? 'Coming Soon' : 'View Project'}
                 <span className="text-lg"></span>
               </a>
-            </div>
+              </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
       </div>
     </section>
   );
